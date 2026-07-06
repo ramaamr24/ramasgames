@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ألعاب روما 🎮❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- المتغيرات والتصميم العام --- */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --surface-glass: rgba(255, 255, 255, 0.03);
+            --surface-glass-hover: rgba(255, 255, 255, 0.07);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-purple: #c084fc;
+            --accent-blue: #38bdf8;
+            --accent-danger: #f87171;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            --surface-glass: rgba(255, 255, 255, 0.6);
+            --surface-glass-hover: rgba(255, 255, 255, 0.8);
+            --border-glass: rgba(15, 23, 42, 0.08);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-purple: #9333ea;
+            --accent-blue: #0284c7;
+            --accent-danger: #dc2626;
+            --shadow-md: 0 10px 15px -3px rgba(15, 23, 42, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        /* --- الهيكل العلوي (Navbar) --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .logo-area h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to left, var(--text-primary), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .controls-area {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .icon-btn {
+            background: var(--surface-glass);
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+            padding: 0.6rem;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .icon-btn:hover {
+            background: var(--surface-glass-hover);
+            transform: translateY(-2px);
+        }
+
+        .icon-btn.hidden {
+            display: none;
+        }
+
+        /* --- المحتوى الرئيسي --- */
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 2rem 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* قسم الترحيب */
+        .hero-section {
+            text-align: center;
+            margin: 2.5rem 0 3.5rem 0;
+        }
+
+        .hero-section p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-top: 0.5rem;
+        }
+
+        /* شبكة الألعاب (الرئيسية) */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .game-card {
+            background: var(--surface-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 240px;
+        }
+
+        .game-card:hover {
+            transform: translateY(-6px);
+            background: var(--surface-glass-hover);
+            border-color: var(--accent-purple);
+        }
+
+        .game-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .game-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .game-card .best-score {
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        /* --- حاوية اللعبة النشطة --- */
+        .game-container {
+            display: none;
+            background: var(--surface-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 2rem;
+            max-width: 700px;
+            width: 100%;
+            margin: 1.5rem auto;
+            box-shadow: var(--shadow-md);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-glass);
+            padding-bottom: 1rem;
+        }
+
+        .game-stats {
+            display: flex;
+            gap: 1.5rem;
+            font-weight: 500;
+        }
+
+        .stat-val {
+            color: var(--accent-purple);
+        }
+
+        /* أزرار التحكم داخل الألعاب */
+        .btn-primary {
+            background: var(--surface-glass-hover);
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+            padding: 0.6rem 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-primary:hover {
+            border-color: var(--accent-blue);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        /* شاشات اللعب الداخلية */
+        .game-canvas-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 1rem 0;
+            position: relative;
+        }
+
+        /* لعبة 1: الثعبان */
+        canvas#snakeCanvas {
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 16px;
+            border: 1px solid var(--border-glass);
+            max-width: 100%;
+        }
+
+        /* لعبة 2: ضرب الخلد */
+        .whack-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            width: 100%;
+            max-width: 400px;
+        }
+        .mole-hole {
+            aspect-ratio: 1;
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-glass);
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .mole {
+            position: absolute;
+            bottom: -100%;
+            left: 15%;
+            width: 70%;
+            height: 70%;
+            background: var(--accent-purple);
+            border-radius: 50% 50% 0 0;
+            transition: bottom 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .mole.up { bottom: 10%; }
+
+        /* لعبة 3: فرقعة البالونات */
+        .balloon-area {
+            width: 100%;
+            height: 350px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        .balloon {
+            position: absolute;
+            width: 45px;
+            height: 55px;
+            background: var(--accent-blue);
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            cursor: pointer;
+            bottom: -60px;
+            transition: transform 0.1s linear;
+        }
+
+        /* لعبة 4: صيد الهدف */
+        .target-area {
+            width: 100%;
+            height: 350px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 16px;
+            position: relative;
+            cursor: crosshair;
+        }
+        .click-target {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: transparent;
+            border: 4px solid var(--accent-danger);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transform: scale(0);
+            transition: transform 0.2s ease;
+        }
+        .click-target::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent-danger);
+            border-radius: 50%;
+        }
+
+        /* لعبة 5: الذاكرة */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            max-width: 400px;
+            width: 100%;
+        }
+        .memory-card {
+            aspect-ratio: 1;
+            background: var(--surface-glass-hover);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: transparent;
+            user-select: none;
+            transition: background 0.4s ease, transform 0.4s ease, color 0.3s ease;
+        }
+        .memory-card.flipped {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--accent-purple);
+            transform: rotateY(180deg);
+        }
+        [data-theme="light"] .memory-card.flipped {
+            color: var(--accent-purple);
+            background: #fff;
+        }
+        .memory-card.matched {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-blue);
+            visibility: visible;
+            cursor: default;
+        }
+
+        /* --- التذييل --- */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-glass);
+        }
+
+        /* تحسينات الشاشات الصغيرة */
+        @media (max-width: 600px) {
+            header { padding: 1rem; }
+            main { padding: 0 1rem 2rem 1rem; }
+            .hero-section h2 { font-size: 1.5rem; }
+            .game-container { padding: 1rem; }
+            .whack-grid, .memory-grid { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <h1>ألعاب روما 🎮❤️</h1>
+        </div>
+        <div class="controls-area">
+            <button class="icon-btn hidden" id="homeBtn" title="العودة للرئيسية">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </button>
+            <button class="icon-btn" id="audioBtn" title="تشغيل/إيقاف الصوت">
+                <svg id="audioIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </button>
+            <button class="icon-btn" id="themeBtn" title="تبديل الوضع">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <div id="mainDashboard">
+            <div class="hero-section">
+                <p>مجموعة ألعاب بسيطة وممتعة بتصميم عصري مريح.</p>
+            </div>
+            
+            <div class="games-grid">
+                <div class="game-card" onclick="launchGame('snake')">
+                    <div>
+                        <h3>الثعبان</h3>
+                        <p>حركة انسيابية هادئة وبداية بطيئة للغاية تمكنك من الاسترخاء واللعب بدقة.</p>
+                    </div>
+                    <div class="best-score" id="score-snake">أفضل نتيجة: 0</div>
+                </div>
+
+                <div class="game-card" onclick="launchGame('whack')">
+                    <div>
+                        <h3>ضرب الخلد</h3>
+                        <p>تظهر العناصر بهدوء وتظل ثابتة لوقت كافٍ يسمح لك بالضغط دون توتر.</p>
+                    </div>
+                    <div class="best-score" id="score-whack">أفضل نتيجة: 0</div>
+                </div>
+
+                <div class="game-card" onclick="launchGame('balloon')">
+                    <div>
+                        <h3>فرقعة البالونات</h3>
+                        <p>بالونات ترتفع بسلاسة وبطء شديد لتجربة صيد مريحة وممتعة للعين.</p>
+                    </div>
+                    <div class="best-score" id="score-balloon">أفضل نتيجة: 0</div>
+                </div>
+
+                <div class="game-card" onclick="launchGame('target')">
+                    <div>
+                        <h3>صيد الهدف</h3>
+                        <p>تظهر الأهداف بوضوح وتمنحك الوقت الكافي لإصابتها بدقة تامة.</p>
+                    </div>
+                    <div class="best-score" id="score-target">أفضل نتيجة: 0</div>
+                </div>
+
+                <div class="game-card" onclick="launchGame('memory')">
+                    <div>
+                        <h3>تطابق الذاكرة</h3>
+                        <p>اقلب البطاقات بمرونة ونعومة بدون عدادات تنازلية أو مؤثرات مزعجة.</p>
+                    </div>
+                    <div class="best-score" id="score-memory">أفضل نتيجة: 0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-container" id="game-snake">
+            <div class="game-header">
+                <div class="game-stats">النقاط: <span id="snake-current" class="stat-val">0</span></div>
+                <button class="btn-primary" onclick="initSnake()">ابدأ اللعب</button>
+            </div>
+            <div class="game-canvas-wrapper">
+                <canvas id="snakeCanvas" width="360" height="360"></canvas>
+            </div>
+        </div>
+
+        <div class="game-container" id="game-whack">
+            <div class="game-header">
+                <div class="game-stats">النقاط: <span id="whack-current" class="stat-val">0</span></div>
+                <button class="btn-primary" onclick="initWhack()">ابدأ اللعب</button>
+            </div>
+            <div class="game-canvas-wrapper">
+                <div class="whack-grid">
+                    <div class="mole-hole" onclick="hitMole(0)"><div class="mole"></div></div>
+                    <div class="mole-hole" onclick="hitMole(1)"><div class="mole"></div></div>
+                    <div class="mole-hole" onclick="hitMole(2)"><div class="mole"></div></div>
+                    <div class="mole-hole" onclick="hitMole(3)"><div class="mole"></div></div>
+                    <div class="mole-hole" onclick="hitMole(4)"><div class="mole"></div></div>
+                    <div class="mole-hole" onclick="hitMole(5)"><div class="mole"></div></div>
+                    <div class="mole-hole" onclick="hitMole(6)"><div class="mole"></div></div>
+                    <div class="mole-hole" onclick="hitMole(7)"><div class="mole"></div></div>
+                    <div class="mole-hole" onclick="hitMole(8)"><div class="mole"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-container" id="game-balloon">
+            <div class="game-header">
+                <div class="game-stats">النقاط: <span id="balloon-current" class="stat-val">0</span></div>
+                <button class="btn-primary" onclick="initBalloon()">ابدأ اللعب</button>
+            </div>
+            <div class="game-canvas-wrapper">
+                <div class="balloon-area" id="balloonArea"></div>
+            </div>
+        </div>
+
+        <div class="game-container" id="game-target">
+            <div class="game-header">
+                <div class="game-stats">النقاط: <span id="target-current" class="stat-val">0</span></div>
+                <button class="btn-primary" onclick="initTarget()">ابدأ اللعب</button>
+            </div>
+            <div class="game-canvas-wrapper">
+                <div class="target-area" id="targetArea">
+                    <div class="click-target" id="gameTarget" onclick="hitTarget()"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-container" id="game-memory">
+            <div class="game-header">
+                <div class="game-stats">المحاولات: <span id="memory-current" class="stat-val">0</span></div>
+                <button class="btn-primary" onclick="initMemory()">إعادة تعيين</button>
+            </div>
+            <div class="game-canvas-wrapper">
+                <div class="memory-grid" id="memoryGrid"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        تطبيق ألعاب روما النظيف والمحمي خفيف الوزن
+    </footer>
+
+    <script>
+        // --- إدارة البيئة وحفظ الحالات الديناميكية المحلية ---
+        const state = {
+            currentTheme: 'dark',
+            soundEnabled: true,
+            activeGame: null,
+            scores: { snake: 0, whack: 0, balloon: 0, target: 0, memory: 0 }
+        };
+
+        // نظام توليد الصوت النقي بدون ملفات خارجية (صوت مصنع برمجياً بالكامل ليعمل التصفح أوفلاين بنجاح)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playTone(freq, type, duration) {
+            if (!state.soundEnabled) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function soundSuccess() { playTone(587.33, 'sine', 0.25); }
+        function soundFail() { playTone(220, 'triangle', 0.3); }
+
+        // تهيئة البيئة والذاكرة المحلية
+        document.addEventListener('DOMContentLoaded', () => {
+            if(localStorage.getItem('roma_scores')) {
+                state.scores = JSON.parse(localStorage.getItem('roma_scores'));
+            }
+            if(localStorage.getItem('roma_theme')) {
+                state.currentTheme = localStorage.getItem('roma_theme');
+                document.documentElement.setAttribute('data-theme', state.currentTheme);
+            }
+            updateScoreDisplays();
+        });
+
+        function updateScoreDisplays() {
+            Object.keys(state.scores).forEach(key => {
+                const el = document.getElementById(`score-${key}`);
+                if(el) el.innerText = `أفضل نتيجة: ${state.scores[key]}`;
+            });
+            localStorage.setItem('roma_scores', JSON.stringify(state.scores));
+        }
+
+        function saveBestScore(gameKey, val) {
+            if(gameKey === 'memory') {
+                if(state.scores.memory === 0 || val < state.scores.memory) {
+                    state.scores.memory = val;
+                }
+            } else {
+                if(val > state.scores[gameKey]) state.scores[gameKey] = val;
+            }
+            updateScoreDisplays();
+        }
+
+        // أزرار لوحة القيادة العلوية
+        const homeBtn = document.getElementById('homeBtn');
+        const themeBtn = document.getElementById('themeBtn');
+        const audioBtn = document.getElementById('audioBtn');
+
+        themeBtn.addEventListener('click', () => {
+            state.currentTheme = state.currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', state.currentTheme);
+            localStorage.setItem('roma_theme', state.currentTheme);
+        });
+
+        audioBtn.addEventListener('click', () => {
+            state.soundEnabled = !state.soundEnabled;
+            document.getElementById('audioIcon').style.opacity = state.soundEnabled ? '1' : '0.3';
+        });
+
+        homeBtn.addEventListener('click', () => {
+            stopAllGames();
+            document.getElementById('mainDashboard').style.display = 'block';
+            if(state.activeGame) {
+                document.getElementById(`game-${state.activeGame}`).style.display = 'none';
+            }
+            state.activeGame = null;
+            homeBtn.classList.add('hidden');
+        });
+
+        function launchGame(gameId) {
+            document.getElementById('mainDashboard').style.display = 'none';
+            document.getElementById(`game-${gameId}`).style.display = 'block';
+            state.activeGame = gameId;
+            homeBtn.classList.remove('hidden');
+            
+            // تحفيز البدء النظيف المستقل
+            if(gameId === 'snake') initSnake(false);
+            if(gameId === 'whack') initWhack(false);
+            if(gameId === 'balloon') initBalloon(false);
+            if(gameId === 'target') initTarget(false);
+            if(gameId === 'memory') initMemory();
+        }
+
+        function stopAllGames() {
+            clearInterval(intervals.snake);
+            clearInterval(intervals.whack);
+            clearInterval(intervals.balloon);
+            clearTimeout(intervals.target);
+            intervals.balloonActive = false;
+        }
+
+        let intervals = { snake: null, whack: null, balloon: null, target: null, balloonActive: false };
+
+        /* ==================== 1. محرك لعبة الثعبان (بسرعة فائقة البطء وبداية هادئة) ==================== */
+        let snake, snakeFood, snakeDir, snakeScore, snakeSpeed;
+        const canvas = document.getElementById('snakeCanvas');
+        const ctx = canvas.getContext('2d');
+        const boxSize = 20;
+
+        function initSnake(start = true) {
+            clearInterval(intervals.snake);
+            snakeScore = 0;
+            snakeSpeed = 220; // حركة ناعمة جداً وبطيئة جداً في البداية (220 ملي ثانية لكل خطوة بدلاً من السرعات العادية)
+            document.getElementById('snake-current').innerText = snakeScore;
+            snake = [{x: 9 * boxSize, y: 9 * boxSize}];
+            snakeDir = 'RIGHT';
+            generateSnakeFood();
+            
+            // رسم الشاشة التحضيرية في حال عدم الضغط على ابدأ بعد
+            if(!start) {
+                drawSnakeScene();
+                return;
+            }
+            intervals.snake = setInterval(updateSnake, snakeSpeed);
+        }
+
+        function generateSnakeFood() {
+            snakeFood = {
+                x: Math.floor(Math.random() * 18) * boxSize,
+                y: Math.floor(Math.random() * 18) * boxSize
+            };
+        }
+
+        // التقاط التوجيه وحماية الإدخال على الهواتف واللوحات
+        document.addEventListener('keydown', (e) => {
+            if(!state.activeGame === 'snake') return;
+            if(e.key === 'ArrowUp' && snakeDir !== 'DOWN') snakeDir = 'UP';
+            if(e.key === 'ArrowDown' && snakeDir !== 'UP') snakeDir = 'DOWN';
+            if(e.key === 'ArrowLeft' && snakeDir !== 'RIGHT') snakeDir = 'LEFT';
+            if(e.key === 'ArrowRight' && snakeDir !== 'LEFT') snakeDir = 'RIGHT';
+        });
+
+        function drawSnakeScene() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            // رسم الطعام بشكل دائري مريح للعين
+            ctx.fillStyle = varColor('--accent-danger');
+            ctx.beginPath();
+            ctx.arc(snakeFood.x + boxSize/2, snakeFood.y + boxSize/2, boxSize/2 - 2, 0, Math.PI*2);
+            ctx.fill();
+
+            // رسم الثعبان بزوايا ناعمة وبدون تكسير حاد
+            snake.forEach((part, idx) => {
+                ctx.fillStyle = idx === 0 ? varColor('--accent-purple') : varColor('--accent-blue');
+                ctx.beginPath();
+                ctx.roundRect(part.x + 1, part.y + 1, boxSize - 2, boxSize - 2, 6);
+                ctx.fill();
+            });
+        }
+
+        function updateSnake() {
+            let headX = snake[0].x;
+            let headY = snake[0].y;
+
+            if(snakeDir === 'UP') headY -= boxSize;
+            if(snakeDir === 'DOWN') headY += boxSize;
+            if(snakeDir === 'LEFT') headX -= boxSize;
+            if(snakeDir === 'RIGHT') headX += boxSize;
+
+            // اصطدام الجدران أو الجسد
+            if(headX < 0 || headX >= canvas.width || headY < 0 || headY >= canvas.height || snakeSelfCollision(headX, headY)) {
+                soundFail();
+                clearInterval(intervals.snake);
+                saveBestScore('snake', snakeScore);
+                alert(`انتهت اللعبة! نقاطك: ${snakeScore}`);
+                return;
+            }
+
+            let newHead = { x: headX, y: headY };
+
+            if(headX === snakeFood.x && headY === snakeFood.y) {
+                soundSuccess();
+                snakeScore++;
+                document.getElementById('snake-current').innerText = snakeScore;
+                generateSnakeFood();
+                
+                // زيادة الصعوبة تدريجية جداً وفقط بعد فترات طويلة
+                if(snakeScore % 6 === 0 && snakeSpeed > 130) {
+                    clearInterval(intervals.snake);
+                    snakeSpeed -= 15;
+                    intervals.snake = setInterval(updateSnake, snakeSpeed);
+                }
+            } else {
+                snake.pop();
+            }
+
+            snake.unshift(newHead);
+            drawSnakeScene();
+        }
+
+        function snakeSelfCollision(hx, hy) {
+            for(let i = 1; i < snake.length; i++) {
+                if(snake[i].x === hx && snake[i].y === hy) return true;
+            }
+            return false;
+        }
+
+        /* ==================== 2. محرك لعبة ضرب الخلد (الخلد يثبت ثانية كاملة) ==================== */
+        let whackScore, activeHoleIndex, whackTimer;
+        const moles = document.querySelectorAll('.mole');
+
+        function initWhack(start = true) {
+            clearInterval(intervals.whack);
+            moles.forEach(m => m.classList.remove('up'));
+            whackScore = 0;
+            document.getElementById('whack-current').innerText = whackScore;
+            if(!start) return;
+
+            // توليد هادئ على فترات متباعدة تبلغ ثانيتين ليتمكن اللاعب من التركيز
+            intervals.whack = setInterval(triggerMole, 2100);
+            triggerMole();
+        }
+
+        function triggerMole() {
+            moles.forEach(m => m.classList.remove('up'));
+            const randomHole = Math.floor(Math.random() * 9);
+            activeHoleIndex = randomHole;
+            moles[randomHole].classList.add('up');
+
+            // يبقى الخلد ظاهراً لمدة ثانية ونصف كاملة لضمان أداء هادئ جداً وبدون ضغط عصبي
+            clearTimeout(whackTimer);
+            whackTimer = setTimeout(() => {
+                moles[randomHole].classList.remove('up');
+            }, 1400); 
+        }
+
+        function hitMole(index) {
+            if(moles[index].classList.contains('up') && index === activeHoleIndex) {
+                soundSuccess();
+                whackScore++;
+                document.getElementById('whack-current').innerText = whackScore;
+                moles[index].classList.remove('up');
+                saveBestScore('whack', whackScore);
+            }
+        }
+
+        /* ==================== 3. محرك لعبة فرقعة البالونات (حركة انسيابية بطيئة) ==================== */
+        let balloonScore, balloonVelocity;
+        const balloonArea = document.getElementById('balloonArea');
+
+        function initBalloon(start = true) {
+            clearInterval(intervals.balloon);
+            balloonArea.innerHTML = '';
+            balloonScore = 0;
+            balloonVelocity = 1.0; // حركة بطيئة جداً ومريحة للعين
+            document.getElementById('balloon-current').innerText = balloonScore;
+            
+            if(!start) return;
+            intervals.balloonActive = true;
+            spawnNewBalloon();
+        }
+
+        function spawnNewBalloon() {
+            if(!intervals.balloonActive || state.activeGame !== 'balloon') return;
+
+            const b = document.createElement('div');
+            b.classList.add('balloon');
+            // درجات ألوان متناسقة مع التوجه العام للموقع
+            b.style.background = Math.random() > 0.5 ? varColor('--accent-blue') : varColor('--accent-purple');
+            b.style.left = Math.floor(Math.random() * (balloonArea.clientWidth - 50)) + 'px';
+            balloonArea.appendChild(b);
+
+            let currentBottom = -60;
+            function step() {
+                if(!b.parentElement) return;
+                currentBottom += balloonVelocity;
+                b.style.bottom = currentBottom + 'px';
+
+                if(currentBottom > balloonArea.clientHeight) {
+                    b.remove();
+                    // خروج البالون بهدوء لا يعني الخسارة الفورية لتجنب التوتر المزعج
+                    spawnNewBalloon();
+                } else {
+                    requestAnimationFrame(step);
+                }
+            }
+            
+            b.addEventListener('mousedown', (e) => {
+                e.stopPropagation();
+                soundSuccess();
+                b.remove();
+                balloonScore++;
+                document.getElementById('balloon-current').innerText = balloonScore;
+                saveBestScore('balloon', balloonScore);
+                
+                // زيادة سرعة تدريجية غير ملحوظة وصغيرة جداً
+                if(balloonScore % 5 === 0) balloonVelocity += 0.15;
+                
+                setTimeout(spawnNewBalloon, 600);
+            });
+
+            requestAnimationFrame(step);
+        }
+
+        /* ==================== 4. محرك لعبة صيد الهدف (وقت كافي للظهور والاستهداف) ==================== */
+        let targetScore, targetLifeTime;
+        const targetElement = document.getElementById('gameTarget');
+        const targetArea = document.getElementById('targetArea');
+
+        function initTarget(start = true) {
+            clearTimeout(intervals.target);
+            targetScore = 0;
+            targetLifeTime = 1600; // الهدف يظل ثابتاً لمدة ثانية ونصف كاملة بدلاً من الاختفاء السريع المربك
+            document.getElementById('target-current').innerText = targetScore;
+            targetElement.style.transform = 'scale(0)';
+            
+            if(!start) return;
+            moveTargetAndDisplay();
+        }
+
+        function moveTargetAndDisplay() {
+            if(state.activeGame !== 'target') return;
+            
+            targetElement.style.transform = 'scale(0)';
+            
+            setTimeout(() => {
+                const maxX = targetArea.clientWidth - 45;
+                const maxY = targetArea.clientHeight - 45;
+                targetElement.style.left = Math.floor(Math.random() * maxX) + 'px';
+                targetElement.style.top = Math.floor(Math.random() * maxY) + 'px';
+                targetElement.style.transform = 'scale(1)';
+                
+                clearTimeout(intervals.target);
+                intervals.target = setTimeout(() => {
+                    // الانتقال التلقائي الهادئ للهدف القادم
+                    moveTargetAndDisplay();
+                }, targetLifeTime);
+
+            }, 300);
+        }
+
+        function hitTarget() {
+            soundSuccess();
+            targetScore++;
+            document.getElementById('target-current').innerText = targetScore;
+            saveBestScore('target', targetScore);
+            
+            // انخفاض تدريجي طفيف جداً في مدة البقاء لجعل اللعبة تتطور بذكاء وبطء
+            if(targetScore % 4 === 0 && targetLifeTime > 900) {
+                targetLifeTime -= 70;
+            }
+            
+            clearTimeout(intervals.target);
+            moveTargetAndDisplay();
+        }
+
+        /* ==================== 5. محرك لعبة الذاكرة المريحة للعين والنفسية ==================== */
+        let memoryAttempts, selectedCards;
+        const memoryItems = ['💜', '🔹', '☀️', '🌸', '🍃', '⭐', '🎵', '🔮'];
+        const memoryGrid = document.getElementById('memoryGrid');
+
+        function initMemory() {
+            memoryGrid.innerHTML = '';
+            memoryAttempts = 0;
+            selectedCards = [];
+            document.getElementById('memory-current').innerText = memoryAttempts;
+
+            // مضاعفة المصفوفة وخلط العناصر بطريقة عشوائية مستقرة
+            let cardsPool = [...memoryItems, ...memoryItems].sort(() => Math.random() - 0.5);
+
+            cardsPool.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.classList.add('memory-card');
+                card.dataset.value = item;
+                card.innerText = item;
+                card.addEventListener('click', () => flipMemoryCard(card));
+                memoryGrid.appendChild(card);
+            });
+        }
+
+        function flipMemoryCard(card) {
+            if(card.classList.contains('flipped') || card.classList.contains('matched') || selectedCards.length >= 2) return;
+
+            // إمالة ناعمة وظهور هادئ
+            card.classList.add('flipped');
+            selectedCards.push(card);
+
+            if(selectedCards.length === 2) {
+                memoryAttempts++;
+                document.getElementById('memory-current').innerText = memoryAttempts;
+                
+                const [c1, c2] = selectedCards;
+                if(c1.dataset.value === c2.dataset.value) {
+                    soundSuccess();
+                    c1.classList.add('matched');
+                    c2.classList.add('matched');
+                    selectedCards = [];
+                    checkMemoryVictory();
+                } else {
+                    // توقيت بطيق وناعم لمنح اللاعب فرصة لحفظ الرموز بدون استعجال
+                    setTimeout(() => {
+                        c1.classList.remove('flipped');
+                        c2.classList.remove('flipped');
+                        selectedCards = [];
+                    }, 1100);
+                }
+            }
+        }
+
+        function checkMemoryVictory() {
+            const allMatched = document.querySelectorAll('.memory-card.matched').length;
+            if(allMatched === memoryItems.length * 2) {
+                saveBestScore('memory', memoryAttempts);
+                alert(`رائع! لقد أكملت تطابق الذاكرة بنجاح في ${memoryAttempts} محاولة.`);
+            }
+        }
+
+        // أداة مساعدة لجلب الألوان الحالية المتوافقة مع النظام من الـ CSS
+        function varColor(variableName) {
+            return getComputedStyle(document.documentElement).getPropertyValue(variableName).trim();
+        }
+    </script>
+</body>
+</html>
